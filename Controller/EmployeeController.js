@@ -1,10 +1,24 @@
 const express = require('express')
 const jwt = require('jsonwebtoken')
 const Employee = require('../Model/EmployementModel')
+const User = require('../Model/UserModel')
 
 
 
-
+exports.getUserInfo = async (req,res)=>{
+    try{
+const UserInfo = await User.find().select("name email role")
+if(!UserInfo){
+    res.status(400).json({message: "User info not found"})
+}
+res.status(200).json({UserInfo})
+    }catch(err){
+        console.log(err)
+        res.status(500).json({
+            message: err.message
+        })
+    }
+}
 exports.createEmployee = async (req,res)=>{
     try{
         const {...EmployeeData} = req.body
